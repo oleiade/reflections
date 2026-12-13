@@ -9,6 +9,12 @@ import (
 	"github.com/oleiade/reflections"
 )
 
+// Field values shared by the examples below.
+const (
+	firstValue = "first value"
+	thirdValue = "third value"
+)
+
 type MyStruct struct {
 	MyEmbeddedStruct
 	FirstField  string `matched:"first tag"`
@@ -22,9 +28,9 @@ type MyEmbeddedStruct struct {
 
 func ExampleGetField() {
 	s := MyStruct{
-		FirstField:  "first value",
+		FirstField:  firstValue,
 		SecondField: 2,
-		ThirdField:  "third value",
+		ThirdField:  thirdValue,
 	}
 
 	fieldsToExtract := []string{"FirstField", "ThirdField"}
@@ -45,9 +51,9 @@ func ExampleGetField() {
 
 func ExampleGetFieldKind() {
 	s := MyStruct{
-		FirstField:  "first value",
+		FirstField:  firstValue,
 		SecondField: 2,
-		ThirdField:  "third value",
+		ThirdField:  thirdValue,
 	}
 
 	var firstFieldKind reflect.Kind
@@ -75,9 +81,9 @@ func ExampleGetFieldKind() {
 
 func ExampleGetFieldType() {
 	s := MyStruct{
-		FirstField:  "first value",
+		FirstField:  firstValue,
 		SecondField: 2,
-		ThirdField:  "third value",
+		ThirdField:  thirdValue,
 	}
 
 	var firstFieldType string
@@ -125,9 +131,9 @@ func ExampleGetFieldTag() {
 
 func ExampleHasField() {
 	s := MyStruct{
-		FirstField:  "first value",
+		FirstField:  firstValue,
 		SecondField: 2,
-		ThirdField:  "third value",
+		ThirdField:  thirdValue,
 	}
 
 	// has == true
@@ -145,9 +151,9 @@ func ExampleHasField() {
 
 func ExampleFields() {
 	s := MyStruct{
-		FirstField:  "first value",
+		FirstField:  firstValue,
 		SecondField: 2,
-		ThirdField:  "third value",
+		ThirdField:  thirdValue,
 	}
 
 	var fields []string
@@ -164,12 +170,12 @@ func ExampleFields() {
 
 func ExampleItems() {
 	s := MyStruct{
-		FirstField:  "first value",
+		FirstField:  firstValue,
 		SecondField: 2,
-		ThirdField:  "third value",
+		ThirdField:  thirdValue,
 	}
 
-	var structItems map[string]interface{}
+	var structItems map[string]any
 
 	// Items will return a field name to
 	// field value map
@@ -182,15 +188,15 @@ func ExampleItems() {
 
 func ExampleItemsDeep() {
 	s := MyStruct{
-		FirstField:  "first value",
+		FirstField:  firstValue,
 		SecondField: 2,
-		ThirdField:  "third value",
+		ThirdField:  thirdValue,
 		MyEmbeddedStruct: MyEmbeddedStruct{
 			EmbeddedField: "embedded value",
 		},
 	}
 
-	var structItems map[string]interface{}
+	var structItems map[string]any
 
 	// ItemsDeep will return a field name to
 	// field value map, including fields from
@@ -204,9 +210,9 @@ func ExampleItemsDeep() {
 
 func ExampleTags() {
 	s := MyStruct{
-		FirstField:  "first value",
+		FirstField:  firstValue,
 		SecondField: 2,
-		ThirdField:  "third value",
+		ThirdField:  thirdValue,
 	}
 
 	var structTags map[string]string
@@ -228,9 +234,9 @@ func ExampleTags() {
 
 func ExampleSetField() {
 	s := MyStruct{
-		FirstField:  "first value",
+		FirstField:  firstValue,
 		SecondField: 2,
-		ThirdField:  "third value",
+		ThirdField:  thirdValue,
 	}
 
 	// In order to be able to set the structure's values,
