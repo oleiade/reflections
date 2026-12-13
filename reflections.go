@@ -31,7 +31,7 @@ var ErrUnexportedField = errors.New("unexported field")
 // GetField returns the value of the provided obj field.
 // The `obj` can either be a structure or pointer to structure.
 func GetField(obj any, name string) (any, error) {
-	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Ptr}) {
+	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Pointer}) {
 		return nil, fmt.Errorf("cannot use GetField on a non-struct object: %w", ErrUnsupportedType)
 	}
 
@@ -47,7 +47,7 @@ func GetField(obj any, name string) (any, error) {
 // GetFieldKind returns the kind of the provided obj field.
 // The `obj` can either be a structure or pointer to structure.
 func GetFieldKind(obj any, name string) (reflect.Kind, error) {
-	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Ptr}) {
+	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Pointer}) {
 		return reflect.Invalid, fmt.Errorf("cannot use GetFieldKind on a non-struct interface: %w", ErrUnsupportedType)
 	}
 
@@ -64,7 +64,7 @@ func GetFieldKind(obj any, name string) (reflect.Kind, error) {
 // GetFieldType returns the kind of the provided obj field.
 // The `obj` can either be a structure or pointer to structure.
 func GetFieldType(obj any, name string) (string, error) {
-	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Ptr}) {
+	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Pointer}) {
 		return "", fmt.Errorf("cannot use GetFieldType on a non-struct interface: %w", ErrUnsupportedType)
 	}
 
@@ -81,7 +81,7 @@ func GetFieldType(obj any, name string) (string, error) {
 // GetFieldTag returns the provided obj field tag value.
 // The `obj` parameter can either be a structure or pointer to structure.
 func GetFieldTag(obj any, fieldName, tagKey string) (string, error) {
-	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Ptr}) {
+	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Pointer}) {
 		return "", fmt.Errorf("cannot use GetFieldTag on a non-struct interface: %w", ErrUnsupportedType)
 	}
 
@@ -104,7 +104,7 @@ func GetFieldTag(obj any, fieldName, tagKey string) (string, error) {
 // The `obj` parameter must be a `struct`, or a `pointer` to one. If the `obj` parameter doesn't have a field tagged
 // with the `tagKey`, and the matching `tagValue`, this function returns an error.
 func GetFieldNameByTagValue(obj any, tagKey, tagValue string) (string, error) {
-	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Ptr}) {
+	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Pointer}) {
 		return "", fmt.Errorf("cannot use GetFieldByTag on a non-struct interface: %w", ErrUnsupportedType)
 	}
 
@@ -153,7 +153,7 @@ func SetField(obj any, name string, value any) error {
 // HasField checks if the provided `obj` struct has field named `name`.
 // The `obj` can either be a structure or pointer to structure.
 func HasField(obj any, name string) (bool, error) {
-	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Ptr}) {
+	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Pointer}) {
 		return false, fmt.Errorf("cannot use HasField on a non-struct interface: %w", ErrUnsupportedType)
 	}
 
@@ -181,7 +181,7 @@ func FieldsDeep(obj any) ([]string, error) {
 }
 
 func fields(obj any, deep bool) ([]string, error) {
-	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Ptr}) {
+	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Pointer}) {
 		return nil, fmt.Errorf("cannot use fields on a non-struct interface: %w", ErrUnsupportedType)
 	}
 
@@ -223,7 +223,7 @@ func ItemsDeep(obj any) (map[string]any, error) {
 }
 
 func items(obj any, deep bool) (map[string]any, error) {
-	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Ptr}) {
+	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Pointer}) {
 		return nil, fmt.Errorf("cannot use items on a non-struct interface: %w", ErrUnsupportedType)
 	}
 
@@ -271,7 +271,7 @@ func TagsDeep(obj any, key string) (map[string]string, error) {
 }
 
 func tags(obj any, key string, deep bool) (map[string]string, error) {
-	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Ptr}) {
+	if !isSupportedType(obj, []reflect.Kind{reflect.Struct, reflect.Pointer}) {
 		return nil, fmt.Errorf("cannot use tags on a non-struct interface: %w", ErrUnsupportedType)
 	}
 
@@ -307,7 +307,7 @@ func tags(obj any, key string, deep bool) (map[string]string, error) {
 func reflectValue(obj any) reflect.Value {
 	var val reflect.Value
 
-	if reflect.TypeOf(obj).Kind() == reflect.Ptr {
+	if reflect.TypeOf(obj).Kind() == reflect.Pointer {
 		val = reflect.ValueOf(obj).Elem()
 	} else {
 		val = reflect.ValueOf(obj)
