@@ -449,7 +449,7 @@ func TestItems_on_struct(t *testing.T) {
 
 	tags, err := Items(dummyStruct)
 	require.NoError(t, err)
-	assert.Equal(t, map[string]interface{}{
+	assert.Equal(t, map[string]any{
 		"Dummy": "test",
 		"Yummy": 123,
 	}, tags)
@@ -465,7 +465,7 @@ func TestItems_on_struct_pointer(t *testing.T) {
 
 	tags, err := Items(dummyStruct)
 	require.NoError(t, err)
-	assert.Equal(t, map[string]interface{}{
+	assert.Equal(t, map[string]any{
 		"Dummy": "test",
 		"Yummy": 123,
 	}, tags)
